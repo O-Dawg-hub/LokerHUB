@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LokerHub - Portal Lowongan Kerja & Karir</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Library Ikon Profesional (Lucide Icons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-[#F4F5F7] text-slate-800 flex flex-col min-h-screen font-sans">
+
+    <!-- Navbar Dinamis -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center">
+            <!-- Brand Logo SVG & Navigasi Utama -->
+            <div class="flex items-center space-x-8">
+                <a href="#" class="flex items-center space-x-2.5">
+                    <!-- Custom Logo SVG LokerHub -->
+                    <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="10" fill="#0D3880"/>
+                        <path d="M13 15C13 13.8954 13.8954 13 15 13H25C26.1046 13 27 13.8954 27 15V26C27 27.1046 26.1046 28 25 28H15C13.8954 28 13 27.1046 13 26V15Z" stroke="white" stroke-width="2.2"/>
+                        <path d="M17 13V11.5C17 10.6716 17.6716 10 18.5 10H21.5C22.3284 10 23 10.6716 23 11.5V13" stroke="white" stroke-width="2.2"/>
+                        <circle cx="29" cy="11" r="5" fill="#E60278" stroke="#0D3880" stroke-width="2"/>
+                    </svg>
+                    <span class="text-2xl font-extrabold tracking-tight text-[#0D3880]">Loker<span class="text-[#E60278]">Hub</span></span>
+                </a>
+                <nav id="nav-links" class="hidden md:flex space-x-6 text-sm font-semibold text-slate-600">
+                    <a href="#lowongan" class="text-[#0D3880] border-b-2 border-[#0D3880] py-5">Cari Lowongan</a>
+                    <!-- Menu khusus Pelamar / Perusahaan / Admin akan dirender dinamis di Progress 2 -->
+                </nav>
+            </div>
+
+            <!-- Tombol Akun / Auth -->
+            <div id="auth-section" class="flex items-center space-x-3">
+                <button id="btn-open-login" class="flex items-center space-x-2 text-sm font-bold text-[#0D3880] border border-[#0D3880] px-4 py-2 rounded-lg hover:bg-blue-50 transition cursor-pointer">
+                    <i data-lucide="user" class="w-4 h-4"></i>
+                    <span>Masuk / Daftar</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Search Banner (Deep Navy ala JobStreet) -->
+    <section id="hero-banner" class="bg-[#0D3880] text-white py-10 px-4">
+        <div class="max-w-5xl mx-auto">
+            <h1 class="text-2xl md:text-3xl font-bold mb-2">Temukan karir yang tepat untukmu di LokerHub</h1>
+            <p class="text-blue-200 text-sm md:text-base mb-6">Jelajahi lowongan kerja terbaru atau kelola rekrutmen perusahaanmu dalam satu platform.</p>
+            
+            <!-- Dual Search Bar (Posisi + Lokasi) -->
+            <div class="bg-white p-2 rounded-xl shadow-lg grid grid-cols-1 md:grid-cols-12 gap-2">
+                <div class="md:col-span-5 flex items-center px-3 py-2 border-b md:border-b-0 md:border-r border-slate-200">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 mr-2.5 shrink-0"></i>
+                    <input type="text" id="search-keyword" placeholder="Posisi, keahlian, atau perusahaan" class="w-full text-slate-800 text-sm focus:outline-none">
+                </div>
+                <div class="md:col-span-5 flex items-center px-3 py-2">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-slate-400 mr-2.5 shrink-0"></i>
+                    <input type="text" id="search-location" placeholder="Kota, provinsi, atau Remote" class="w-full text-slate-800 text-sm focus:outline-none">
+                </div>
+                <div class="md:col-span-2">
+                    <button id="btn-search" class="w-full h-full bg-[#E60278] hover:bg-[#c40266] text-white font-bold py-3 px-4 rounded-lg text-sm transition cursor-pointer">
+                        Cari
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main View: Portal Lowongan (Split-Screen ala JobStreet) -->
+    <main id="main-container" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
+        <div class="flex flex-wrap justify-between items-center mb-5 gap-2">
+            <p class="text-sm text-slate-600">Menampilkan <span id="job-count" class="font-bold text-slate-900">0</span> lowongan tersedia</p>
+            <div class="flex space-x-2 text-xs font-medium">
+                <button class="bg-[#0D3880] text-white px-3 py-1.5 rounded-full">Semua Tipe</button>
+                <button class="bg-white border border-slate-300 px-3 py-1.5 rounded-full text-slate-700 hover:border-[#0D3880]">Full-time</button>
+                <button class="bg-white border border-slate-300 px-3 py-1.5 rounded-full text-slate-700 hover:border-[#0D3880]">Remote</button>
+                <button class="bg-white border border-slate-300 px-3 py-1.5 rounded-full text-slate-700 hover:border-[#0D3880]">Magang</button>
+            </div>
+        </div>
+
+        <!-- Grid Split-Screen -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Kolom Kiri: Daftar Kartu Lowongan -->
+            <div id="job-list" class="lg:col-span-5 space-y-4">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-3">
+                    <i data-lucide="database" class="w-5 h-5 text-[#0D3880] shrink-0"></i>
+                    <p class="text-slate-600 text-sm">Database LokerHub berhasil dimuat. Kartu lowongan akan dirender di Progress 2.</p>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Panel Detail Lowongan -->
+            <div id="job-detail-panel" class="hidden lg:block lg:col-span-7 bg-white p-8 rounded-xl border border-slate-200 shadow-sm sticky top-24 min-h-[420px]">
+                <div class="flex flex-col items-center justify-center text-center text-slate-400 mt-24">
+                    <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mb-3 text-[#0D3880]">
+                        <i data-lucide="briefcase" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-lg font-semibold text-slate-600">Panel Pratinjau Lowongan</p>
+                    <p class="text-sm mt-1 max-w-sm">Pilih salah satu lowongan di sebelah kiri untuk melihat detail pekerjaan dan melamar.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 text-slate-500 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center text-sm gap-4">
+            <div class="flex items-center space-x-2">
+                <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="10" fill="#0D3880"/>
+                    <path d="M13 15C13 13.8954 13.8954 13 15 13H25C26.1046 13 27 13.8954 27 15V26C27 27.1046 26.1046 28 25 28H15C13.8954 28 13 27.1046 13 26V15Z" stroke="white" stroke-width="2.2"/>
+                    <path d="M17 13V11.5C17 10.6716 17.6716 10 18.5 10H21.5C22.3284 10 23 10.6716 23 11.5V13" stroke="white" stroke-width="2.2"/>
+                    <circle cx="29" cy="11" r="5" fill="#E60278" stroke="#0D3880" stroke-width="2"/>
+                </svg>
+                <span class="font-bold text-[#0D3880] text-lg">Loker<span class="text-[#E60278]">Hub</span></span>
+            </div>
+            <p>&copy; 2026 LokerHub Indonesia. Sistem Portal Karir Multi-Role.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
