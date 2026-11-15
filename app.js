@@ -13,7 +13,7 @@ const DB_KEYS = {
 const INITIAL_USERS = [
     { id: 'u1', name: 'Super Admin', email: 'admin@lokerhub.id', password: '123', role: 'admin' },
     { id: 'u2', name: 'HRD TechNusantara', email: 'hr@technusantara.co.id', password: '123', role: 'company', companyName: 'PT Tech Nusantara Digital' },
-    { id: 'u3', name: 'Rizky Pratama', email: 'rizky@gmail.com', password: '123', role: 'applicant' }
+    { id: 'u3', name: 'Rizky Pratama', email: 'dika@gmail.com', password: '123', role: 'applicant' }
 ];
 
 const INITIAL_JOBS = [
@@ -70,7 +70,7 @@ const INITIAL_JOBS = [
     }
 ];
 
-// Fungsi Inisialisasi Databasepertama kali dibuka
+// Fungsi Inisialisasi
 function initDatabase() {
     if (!localStorage.getItem(DB_KEYS.USERS)) {
         localStorage.setItem(DB_KEYS.USERS, JSON.stringify(INITIAL_USERS));
@@ -83,7 +83,7 @@ function initDatabase() {
     }
 }
 
-// inisialisasi database & render ikon Lucide
+// database & render ikon
 initDatabase();
 if (window.lucide) {
     lucide.createIcons();
