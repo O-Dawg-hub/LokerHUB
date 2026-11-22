@@ -89,11 +89,38 @@ if (window.lucide) {
     lucide.createIcons();
 }
 
-// jumlah lowongan awal di UI
+// Menampilkan daftar kartu lowongan di kolom kiri
 const jobsData = JSON.parse(localStorage.getItem(DB_KEYS.JOBS)) || [];
 const jobCountEl = document.getElementById('job-count');
+const jobListEl = document.getElementById('job-list');
+
 if (jobCountEl) {
     jobCountEl.textContent = jobsData.length;
 }
 
-console.log('[OK] LokerHub Database siap! Total lowongan:', jobsData.length);
+if (jobListEl) {
+    jobListEl.innerHTML = jobsData.map(job => `
+        <div class="bg-white p-5 rounded-xl border border-slate-200 hover:border-[#0D3880] shadow-sm transition cursor-pointer">
+            <span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0D3880] mb-2">
+                ${job.type}
+            </span>
+            <h3 class="text-base font-bold text-slate-900">${job.title}</h3>
+            <p class="text-sm text-slate-600 mt-0.5">${job.companyName}</p>
+            <div class="mt-3 space-y-1 text-xs text-slate-500">
+                <p class="flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${job.location}
+                </p>
+                <p class="flex items-center gap-1.5 font-semibold text-slate-700">
+                    <i data-lucide="banknote" class="w-3.5 h-3.5 text-emerald-600"></i> ${job.salary}
+                </p>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-3 pt-2.5 border-t border-slate-100">
+                Diposting ${job.postedAt}
+            </p>
+        </div>
+    `).join('');
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+}
