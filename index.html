@@ -115,6 +115,111 @@
         </div>
     </footer>
 
+
+    <!-- Modal Login dan Registrasi -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden">
+
+            <!-- Header Modal -->
+            <div class="bg-[#0D3880] text-white p-5 flex justify-between items-center">
+                <div>
+                    <h2 class="text-xl font-bold">Selamat Datang!</h2>
+                    <p class="text-sm text-blue-200">Mulai perjalanan karirmu bersama LokerHub.</p>
+                </div>
+                <button id="btn-close-auth" class="text-white hover:text-pink-300 text-2xl">&times;</button>
+            </div>
+
+            <div class="p-6">
+
+                <!-- Pilihan Login / Daftar -->
+                <div class="grid grid-cols-2 gap-2 mb-6">
+                    <button id="tab-login" class="py-2 rounded-lg bg-[#0D3880] text-white font-bold text-sm">
+                        Masuk
+                    </button>
+                    <button id="tab-register" class="py-2 rounded-lg bg-slate-100 text-slate-600 font-bold text-sm">
+                        Daftar
+                    </button>
+                </div>
+
+                <!-- Form Login -->
+                <form id="form-login" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Email</label>
+                        <input type="email" id="login-email" required
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]"
+                            placeholder="nama@email.com">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Password</label>
+                        <input type="password" id="login-password" required
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]"
+                            placeholder="Masukkan password">
+                    </div>
+
+                    <p id="login-message" class="text-sm text-red-600"></p>
+
+                    <button type="submit"
+                        class="w-full bg-[#E60278] hover:bg-[#c40266] text-white font-bold py-3 rounded-lg transition">
+                        Masuk ke LokerHub
+                    </button>
+                </form>
+
+                <!-- Form Registrasi -->
+                <form id="form-register" class="hidden space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Nama Lengkap</label>
+                        <input type="text" id="register-name" required
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]"
+                            placeholder="Masukkan nama lengkap">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Email</label>
+                        <input type="email" id="register-email" required
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]"
+                            placeholder="nama@email.com">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Password</label>
+                        <input type="password" id="register-password" required minlength="3"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]"
+                            placeholder="Minimal 3 karakter">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Daftar Sebagai</label>
+                        <select id="register-role" required
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]">
+                            <option value="applicant">Pencari Kerja</option>
+                            <option value="company">Perusahaan / HR</option>
+                        </select>
+                    </div>
+
+                    <div id="company-name-field" class="hidden">
+                        <label class="block text-sm font-semibold mb-1">Nama Perusahaan</label>
+                        <input type="text" id="register-company"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]"
+                            placeholder="Nama perusahaan">
+                    </div>
+
+                    <p id="register-message" class="text-sm text-red-600"></p>
+
+                    <button type="submit"
+                        class="w-full bg-[#E60278] hover:bg-[#c40266] text-white font-bold py-3 rounded-lg transition">
+                        Buat Akun
+                    </button>
+                </form>
+
+                <p class="text-xs text-slate-400 text-center mt-5">
+                    Dengan menggunakan LokerHub, kamu menyetujui ketentuan penggunaan platform.
+                </p>
+            </div>
+        </div>
+    </div>
+
+
     <script src="app.js"></script>
 </body>
 </html>
