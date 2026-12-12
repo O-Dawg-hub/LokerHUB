@@ -9,13 +9,15 @@
 </head>
 <body class="bg-[#F4F5F7] text-slate-800 flex flex-col min-h-screen font-sans">
 
+    <!-- Toast Notification -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[60] space-y-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
     <!-- Navbar -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center">
-            <!-- logo -->
+            <!-- Logo & Desktop Nav -->
             <div class="flex items-center space-x-8">
-                <a href="#" class="flex items-center space-x-2.5">
-                    <!-- Custom -->
+                <a href="#" id="brand-logo" class="flex items-center space-x-2.5">
                     <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <rect width="40" height="40" rx="10" fill="#0D3880"/>
                         <path d="M13 15C13 13.8954 13.8954 13 15 13H25C26.1046 13 27 13.8954 27 15V26C27 27.1046 26.1046 28 25 28H15C13.8954 28 13 27.1046 13 26V15Z" stroke="white" stroke-width="2.2"/>
@@ -24,10 +26,7 @@
                     </svg>
                     <span class="text-2xl font-extrabold tracking-tight text-[#0D3880]">Loker<span class="text-[#E60278]">Hub</span></span>
                 </a>
-                <nav id="nav-links" class="hidden md:flex space-x-6 text-sm font-semibold text-slate-600">
-                    <a href="#lowongan" class="text-[#0D3880] border-b-2 border-[#0D3880] py-5">Cari Lowongan</a>
-                    <!-- Menu di Progress 2 -->
-                </nav>
+                <nav id="nav-links" class="hidden md:flex space-x-6 text-sm font-semibold text-slate-600"></nav>
             </div>
 
             <!-- Tombol Akun / Auth -->
@@ -38,66 +37,100 @@
                 </button>
             </div>
         </div>
+
+        <!-- Mobile Nav Strip (Muncul saat login di layar kecil) -->
+        <div id="mobile-nav-strip" class="hidden md:hidden border-t border-slate-100 bg-slate-50 px-4 py-2 flex space-x-4 overflow-x-auto text-xs font-semibold"></div>
     </header>
 
-    <section id="hero-banner" class="bg-[#0D3880] text-white py-10 px-4">
-        <div class="max-w-5xl mx-auto">
-            <h1 class="text-2xl md:text-3xl font-bold mb-2">Temukan karir yang tepat untukmu di LokerHub</h1>
-            <p class="text-blue-200 text-sm md:text-base mb-6">Jelajahi lowongan kerja terbaru atau kelola rekrutmen perusahaanmu dalam satu platform.</p>
-            
-            <!-- Dual Search Barrrr -->
-            <div class="bg-white p-2 rounded-xl shadow-lg grid grid-cols-1 md:grid-cols-12 gap-2">
-                <div class="md:col-span-5 flex items-center px-3 py-2 border-b md:border-b-0 md:border-r border-slate-200">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 mr-2.5 shrink-0"></i>
-                    <input type="text" id="search-keyword" placeholder="Posisi, keahlian, atau perusahaan" class="w-full text-slate-800 text-sm focus:outline-none">
-                </div>
-                <div class="md:col-span-5 flex items-center px-3 py-2">
-                    <i data-lucide="map-pin" class="w-4 h-4 text-slate-400 mr-2.5 shrink-0"></i>
-                    <input type="text" id="search-location" placeholder="Kota, provinsi, atau Remote" class="w-full text-slate-800 text-sm focus:outline-none">
-                </div>
-                <div class="md:col-span-2">
-                    <button id="btn-search" class="w-full h-full bg-[#E60278] hover:bg-[#c40266] text-white font-bold py-3 px-4 rounded-lg text-sm transition cursor-pointer">
-                        Cari
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Main View -->
-    <main id="main-container" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
-        <div class="flex flex-wrap justify-between items-center mb-5 gap-2">
-            <p class="text-sm text-slate-600">Menampilkan <span id="job-count" class="font-bold text-slate-900">0</span> lowongan tersedia</p>
-            <div class="flex space-x-2 text-xs font-medium">
-                <button class="bg-[#0D3880] text-white px-3 py-1.5 rounded-full">Semua Tipe</button>
-                <button class="bg-white border border-slate-300 px-3 py-1.5 rounded-full text-slate-700 hover:border-[#0D3880]">Full-time</button>
-                <button class="bg-white border border-slate-300 px-3 py-1.5 rounded-full text-slate-700 hover:border-[#0D3880]">Remote</button>
-                <button class="bg-white border border-slate-300 px-3 py-1.5 rounded-full text-slate-700 hover:border-[#0D3880]">Magang</button>
-            </div>
-        </div>
-
-        <!-- Grid Split-Screen -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <!-- Kolom Kiri: Daftar Kartu Lowongan -->
-            <div id="job-list" class="lg:col-span-5 space-y-4">
-                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-3">
-                    <i data-lucide="database" class="w-5 h-5 text-[#0D3880] shrink-0"></i>
-                    <p class="text-slate-600 text-sm">Database LokerHub berhasil dimuat. Kartu lowongan coming soon.</p>
-                </div>
-            </div>
-
-            <!-- Kolom Kanan -->
-            <div id="job-detail-panel" class="hidden lg:block lg:col-span-7 bg-white p-8 rounded-xl border border-slate-200 shadow-sm sticky top-24 min-h-[420px]">
-                <div class="flex flex-col items-center justify-center text-center text-slate-400 mt-24">
-                    <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mb-3 text-[#0D3880]">
-                        <i data-lucide="briefcase" class="w-6 h-6"></i>
+    <!-- ==========================================
+         VIEW 1: PORTAL CARI LOWONGAN (PUBLIK & PELAMAR)
+         ========================================== -->
+    <div id="view-jobs" class="flex-1 flex flex-col">
+        <section id="hero-banner" class="bg-[#0D3880] text-white py-10 px-4">
+            <div class="max-w-5xl mx-auto">
+                <h1 class="text-2xl md:text-3xl font-bold mb-2">Temukan karir yang tepat untukmu di LokerHub</h1>
+                <p class="text-blue-200 text-sm md:text-base mb-6">Jelajahi lowongan kerja terbaru atau kelola rekrutmen perusahaanmu dalam satu platform.</p>
+                
+                <!-- Dual Search Bar -->
+                <div class="bg-white p-2 rounded-xl shadow-lg grid grid-cols-1 md:grid-cols-12 gap-2">
+                    <div class="md:col-span-5 flex items-center px-3 py-2 border-b md:border-b-0 md:border-r border-slate-200">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 mr-2.5 shrink-0"></i>
+                        <input type="text" id="search-keyword" placeholder="Posisi, keahlian, atau perusahaan" class="w-full text-slate-800 text-sm focus:outline-none">
                     </div>
-                    <p class="text-lg font-semibold text-slate-600">Panel Pratinjau Lowongan</p>
-                    <p class="text-sm mt-1 max-w-sm">Pilih salah satu lowongan di sebelah kiri untuk melihat detail pekerjaan dan melamar.</p>
+                    <div class="md:col-span-5 flex items-center px-3 py-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-slate-400 mr-2.5 shrink-0"></i>
+                        <input type="text" id="search-location" placeholder="Kota, provinsi, atau Remote" class="w-full text-slate-800 text-sm focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <button id="btn-search" class="w-full h-full bg-[#E60278] hover:bg-[#c40266] text-white font-bold py-3 px-4 rounded-lg text-sm transition cursor-pointer">
+                            Cari
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
-    </main>
+        </section>
+
+        <!-- Main View Split-Screen -->
+        <main id="main-container" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
+            <div class="flex flex-wrap justify-between items-center mb-5 gap-3">
+                <p class="text-sm text-slate-600">
+                    Menampilkan <span id="job-count" class="font-bold text-slate-900">0</span> lowongan tersedia
+                </p>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <!-- Filter Tipe Pekerjaan -->
+                    <div id="type-filters" class="flex flex-wrap gap-1.5 text-xs font-medium">
+                        <button data-type="all" class="filter-type-btn bg-[#0D3880] text-white px-3 py-1.5 rounded-full cursor-pointer transition">Semua Tipe</button>
+                        <button data-type="Full-time" class="filter-type-btn bg-white border border-slate-300 px-3 py-1.5 rounded-full text-slate-700 hover:border-[#0D3880] cursor-pointer transition">Full-time</button>
+                        <button data-type="Remote" class="filter-type-btn bg-white border border-slate-300 px-3 py-1.5 rounded-full text-slate-700 hover:border-[#0D3880] cursor-pointer transition">Remote</button>
+                        <button data-type="Magang" class="filter-type-btn bg-white border border-slate-300 px-3 py-1.5 rounded-full text-slate-700 hover:border-[#0D3880] cursor-pointer transition">Magang</button>
+                    </div>
+
+                    <!-- Dropdown Filter Kategori Bidang -->
+                    <select id="filter-category" class="bg-white border border-slate-300 text-slate-700 text-xs font-semibold rounded-full px-3 py-1.5 focus:outline-none focus:border-[#0D3880] cursor-pointer">
+                        <option value="all">Semua Kategori</option>
+                        <option value="IT & Software">IT &amp; Software</option>
+                        <option value="Desain & Kreatif">Desain &amp; Kreatif</option>
+                        <option value="Marketing & Konten">Marketing &amp; Konten</option>
+                        <option value="Keuangan & Akuntansi">Keuangan &amp; Akuntansi</option>
+                        <option value="Operasional & Bisnis">Operasional &amp; Bisnis</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grid Split-Screen -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Kolom Kiri: Daftar Kartu Lowongan -->
+                <div id="job-list" class="lg:col-span-5 space-y-4"></div>
+
+                <!-- Kolom Kanan: Panel Detail Lowongan -->
+                <div id="job-detail-panel" class="hidden lg:block lg:col-span-7 bg-white p-7 rounded-xl border border-slate-200 shadow-sm sticky top-24 min-h-[460px] max-h-[calc(100vh-7.5rem)] overflow-y-auto">
+                    <div class="flex flex-col items-center justify-center text-center text-slate-400 mt-24">
+                        <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mb-3 text-[#0D3880]">
+                            <i data-lucide="briefcase" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-lg font-semibold text-slate-600">Panel Pratinjau Lowongan</p>
+                        <p class="text-sm mt-1 max-w-sm">Pilih salah satu lowongan di sebelah kiri untuk melihat detail pekerjaan dan melamar.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==========================================
+         VIEW 2: RIWAYAT LAMARAN SAYA (PELAMAR)
+         ========================================== -->
+    <section id="view-my-applications" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full"></section>
+
+    <!-- ==========================================
+         VIEW 3: DASHBOARD PERUSAHAAN
+         ========================================== -->
+    <section id="view-company-dashboard" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full"></section>
+
+    <!-- ==========================================
+         VIEW 4: DASHBOARD ADMIN
+         ========================================== -->
+    <section id="view-admin-dashboard" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full"></section>
 
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 text-slate-500 py-8 mt-12">
@@ -111,9 +144,216 @@
                 </svg>
                 <span class="font-bold text-[#0D3880] text-lg">Loker<span class="text-[#E60278]">Hub</span></span>
             </div>
-            <p>&copy; LokerHub by kelompok 2. Menjawab janji 19 Juta Lapangan Pekerjaan.</p>
+            <p>&copy; LokerHub by Kelompok 2. Menjawab janji 19 Juta Lapangan Pekerjaan.</p>
+            <button id="btn-reset-demo" class="text-xs text-slate-400 hover:text-[#E60278] underline cursor-pointer">
+                Reset Data Demo
+            </button>
         </div>
     </footer>
+
+    <!-- ==========================================
+         MODAL 1: LOGIN & REGISTRASI + DEMO 1-KLIK
+         ========================================== -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden my-auto">
+            <div class="bg-[#0D3880] text-white p-5 flex justify-between items-center">
+                <div>
+                    <h2 class="text-xl font-bold">Selamat Datang!</h2>
+                    <p class="text-sm text-blue-200">Mulai perjalanan karirmu bersama LokerHub.</p>
+                </div>
+                <button id="btn-close-auth" class="text-white hover:text-pink-300 text-2xl cursor-pointer">&times;</button>
+            </div>
+
+            <div class="p-6">
+                <!-- Pilihan Tab Login / Daftar -->
+                <div class="grid grid-cols-2 gap-2 mb-5">
+                    <button id="tab-login" class="py-2 rounded-lg bg-[#0D3880] text-white font-bold text-sm cursor-pointer">Masuk</button>
+                    <button id="tab-register" class="py-2 rounded-lg bg-slate-100 text-slate-600 font-bold text-sm cursor-pointer">Daftar</button>
+                </div>
+
+                <!-- Form Login -->
+                <form id="form-login" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Email</label>
+                        <input type="email" id="login-email" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="nama@email.com">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Password</label>
+                        <input type="password" id="login-password" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Masukkan password">
+                    </div>
+                    <p id="login-message" class="text-sm text-red-600"></p>
+                    <button type="submit" class="w-full bg-[#E60278] hover:bg-[#c40266] text-white font-bold py-3 rounded-lg transition cursor-pointer">
+                        Masuk ke LokerHub
+                    </button>
+
+                    <!-- Tombol Login 1-Klik Akun Demo -->
+                    <div class="pt-4 mt-4 border-t border-slate-200">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400 text-center mb-2.5">Login Cepat 1-Klik (Akun Demo)</p>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" data-demo-email="dika@gmail.com" class="btn-demo-login flex flex-col items-center justify-center p-2 rounded-lg border border-blue-200 bg-blue-50/70 hover:bg-blue-100 text-[#0D3880] transition cursor-pointer">
+                                <i data-lucide="user-check" class="w-4 h-4 mb-1"></i>
+                                <span class="text-xs font-bold">Pelamar</span>
+                            </button>
+                            <button type="button" data-demo-email="hr@technusantara.co.id" class="btn-demo-login flex flex-col items-center justify-center p-2 rounded-lg border border-pink-200 bg-pink-50/70 hover:bg-pink-100 text-[#E60278] transition cursor-pointer">
+                                <i data-lucide="building-2" class="w-4 h-4 mb-1"></i>
+                                <span class="text-xs font-bold">Perusahaan</span>
+                            </button>
+                            <button type="button" data-demo-email="admin@lokerhub.id" class="btn-demo-login flex flex-col items-center justify-center p-2 rounded-lg border border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+                                <i data-lucide="shield-check" class="w-4 h-4 mb-1"></i>
+                                <span class="text-xs font-bold">Admin</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Form Registrasi -->
+                <form id="form-register" class="hidden space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Nama Lengkap</label>
+                        <input type="text" id="register-name" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Masukkan nama lengkap">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Email</label>
+                        <input type="email" id="register-email" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="nama@email.com">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Password</label>
+                        <input type="password" id="register-password" required minlength="3" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Minimal 3 karakter">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Daftar Sebagai</label>
+                        <select id="register-role" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]">
+                            <option value="applicant">Pencari Kerja</option>
+                            <option value="company">Perusahaan / HR</option>
+                        </select>
+                    </div>
+                    <div id="company-name-field" class="hidden">
+                        <label class="block text-sm font-semibold mb-1">Nama Perusahaan</label>
+                        <input type="text" id="register-company" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Contoh: PT Maju Bersama">
+                    </div>
+                    <p id="register-message" class="text-sm text-red-600"></p>
+                    <button type="submit" class="w-full bg-[#E60278] hover:bg-[#c40266] text-white font-bold py-3 rounded-lg transition cursor-pointer">
+                        Buat Akun
+                    </button>
+                </form>
+
+                <p class="text-xs text-slate-400 text-center mt-5">
+                    Dengan menggunakan LokerHub, kamu menyetujui ketentuan penggunaan platform.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL 2: DETAIL LOWONGAN MOBILE (< lg)
+         ========================================== -->
+    <div id="mobile-job-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 flex items-end sm:items-center justify-center lg:hidden">
+        <div class="bg-white w-full sm:max-w-xl max-h-[90vh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 flex justify-between items-center bg-slate-50">
+                <span class="text-sm font-bold text-[#0D3880]">Detail Lowongan</span>
+                <button id="btn-close-mobile-job" class="text-slate-500 hover:text-slate-800 text-2xl leading-none cursor-pointer">&times;</button>
+            </div>
+            <div id="mobile-job-detail-body" class="p-5 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL 3: FORM LAMAR PEKERJAAN (PELAMAR)
+         ========================================== -->
+    <div id="apply-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden">
+            <div class="bg-[#0D3880] text-white p-5 flex justify-between items-center">
+                <div>
+                    <h2 class="text-lg font-bold">Lamar Pekerjaan</h2>
+                    <p id="apply-job-subtitle" class="text-xs text-blue-200 mt-0.5"></p>
+                </div>
+                <button id="btn-close-apply" class="text-white hover:text-pink-300 text-2xl cursor-pointer">&times;</button>
+            </div>
+            <form id="form-apply" class="p-6 space-y-4">
+                <input type="hidden" id="apply-job-id">
+                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs space-y-1">
+                    <p class="text-slate-500">Melamar sebagai:</p>
+                    <p id="apply-applicant-info" class="font-bold text-slate-800"></p>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Link CV / Portofolio <span class="text-red-500">*</span></label>
+                    <input type="url" id="apply-cv-link" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="https://drive.google.com/... atau linkedin.com/in/...">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Catatan Singkat / Cover Letter <span class="text-red-500">*</span></label>
+                    <textarea id="apply-note" rows="4" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Ceritakan secara singkat keahlian dan mengapa kamu cocok untuk posisi ini..."></textarea>
+                </div>
+                <button type="submit" class="w-full bg-[#E60278] hover:bg-[#c40266] text-white font-bold py-3 rounded-lg transition cursor-pointer">
+                    Kirim Lamaran
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL 4: POSTING / EDIT LOWONGAN (PERUSAHAAN)
+         ========================================== -->
+    <div id="job-form-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white w-full max-w-xl rounded-2xl shadow-xl overflow-hidden my-auto">
+            <div class="bg-[#0D3880] text-white p-5 flex justify-between items-center">
+                <h2 id="job-form-title" class="text-lg font-bold">Posting Lowongan Baru</h2>
+                <button id="btn-close-job-form" class="text-white hover:text-pink-300 text-2xl cursor-pointer">&times;</button>
+            </div>
+            <form id="form-job" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                <input type="hidden" id="job-edit-id">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Judul Posisi <span class="text-red-500">*</span></label>
+                        <input type="text" id="job-input-title" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Contoh: Backend Developer">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Lokasi <span class="text-red-500">*</span></label>
+                        <input type="text" id="job-input-location" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Contoh: Jakarta / Remote">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Tipe Pekerjaan</label>
+                        <select id="job-input-type" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0D3880]">
+                            <option value="Full-time">Full-time</option>
+                            <option value="Remote">Remote</option>
+                            <option value="Magang">Magang</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Kategori Bidang</label>
+                        <select id="job-input-category" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0D3880]">
+                            <option value="IT & Software">IT &amp; Software</option>
+                            <option value="Desain & Kreatif">Desain &amp; Kreatif</option>
+                            <option value="Marketing & Konten">Marketing &amp; Konten</option>
+                            <option value="Keuangan & Akuntansi">Keuangan &amp; Akuntansi</option>
+                            <option value="Operasional & Bisnis">Operasional &amp; Bisnis</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Rentang Gaji <span class="text-red-500">*</span></label>
+                        <input type="text" id="job-input-salary" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Rp 7jt - Rp 10jt">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Keunggulan / Highlights (1 poin per baris)</label>
+                    <textarea id="job-input-highlights" rows="3" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Tunjangan kesehatan&#10;Jam kerja fleksibel&#10;Bonus kinerja tahunan"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Deskripsi Pekerjaan <span class="text-red-500">*</span></label>
+                    <textarea id="job-input-description" rows="3" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Jelaskan tanggung jawab utama posisi ini..."></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Persyaratan Kualifikasi <span class="text-red-500">*</span></label>
+                    <textarea id="job-input-requirements" rows="3" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Pendidikan, pengalaman, atau skill yang dibutuhkan..."></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="btn-cancel-job-form" class="px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#E60278] hover:bg-[#c40266] text-white text-sm font-bold cursor-pointer">Simpan Lowongan</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <script src="app.js"></script>
 </body>
