@@ -1,5 +1,11 @@
+
 // ==========================================
+<<<<<<< HEAD
 // LOKERHUB - FULL APPLICATION ENGINE
+=======
+// LOKERHUB - DATABASE ENGINE
+// Progress 2: Login, Register, Logout, Role
+>>>>>>> 9592c40e5ed4fae2d1f10da110aa4d3aa3a134a0
 // ==========================================
 
 const DB_KEYS = {
@@ -10,7 +16,11 @@ const DB_KEYS = {
 };
 
 // ==========================================
+<<<<<<< HEAD
 // 1. SEED DATA AWAL
+=======
+// 1. DATA AWAL
+>>>>>>> 9592c40e5ed4fae2d1f10da110aa4d3aa3a134a0
 // ==========================================
 
 const INITIAL_USERS = [
@@ -35,6 +45,7 @@ const INITIAL_USERS = [
         email: 'dika@gmail.com',
         password: '123',
         role: 'applicant'
+<<<<<<< HEAD
     },
     {
         id: 'u4',
@@ -65,6 +76,8 @@ const INITIAL_USERS = [
         email: 'budi.santoso@gmail.com',
         password: '123',
         role: 'applicant'
+=======
+>>>>>>> 9592c40e5ed4fae2d1f10da110aa4d3aa3a134a0
     }
 ];
 
@@ -84,8 +97,13 @@ const INITIAL_JOBS = [
             'Berkolaborasi dengan tim UI/UX dan Backend Engineer',
             'Tunjangan kesehatan, bonus kinerja, dan kerja hybrid'
         ],
+<<<<<<< HEAD
         description: 'Kami mencari Frontend Web Developer yang bersemangat membangun produk digital berskala nasional dengan performa tinggi dan aksesibilitas yang baik.',
         requirements: 'Minimal pengalaman 1 tahun atau fresh graduate dengan portofolio HTML, CSS/Tailwind, dan JavaScript/React yang kuat.'
+=======
+        description: 'Kami mencari Frontend Web Developer yang bersemangat membangun produk digital berskala nasional.',
+        requirements: 'Minimal pengalaman 1 tahun atau fresh graduate dengan portofolio web yang kuat.'
+>>>>>>> 9592c40e5ed4fae2d1f10da110aa4d3aa3a134a0
     },
     {
         id: 'j2',
@@ -102,8 +120,13 @@ const INITIAL_JOBS = [
             'Melakukan user research untuk meningkatkan pengalaman pengguna',
             '100% Work From Anywhere dengan jam kerja fleksibel'
         ],
+<<<<<<< HEAD
         description: 'Bertanggung jawab menciptakan desain produk web dan mobile yang intuitif, bersih, dan ramah pengguna.',
         requirements: 'Mahir menggunakan Figma, memahami prinsip dasar UX, usability testing, serta responsive design.'
+=======
+        description: 'Bertanggung jawab menciptakan desain produk yang intuitif, bersih, dan ramah pengguna.',
+        requirements: 'Mahir menggunakan Figma dan memahami prinsip dasar UX serta responsive design.'
+>>>>>>> 9592c40e5ed4fae2d1f10da110aa4d3aa3a134a0
     },
     {
         id: 'j3',
@@ -120,6 +143,7 @@ const INITIAL_JOBS = [
             'Menganalisis performa engagement dan tren digital terbaru',
             'Lingkungan kerja kreatif dengan fasilitas studio lengkap'
         ],
+<<<<<<< HEAD
         description: 'Membuat strategi konten kreatif yang relevan dengan audiens muda serta meningkatkan pertumbuhan organik brand.',
         requirements: 'Kreatif, komunikatif, terbiasa copywriting, dan memiliki portofolio pengelolaan media sosial.'
     },
@@ -253,12 +277,26 @@ function getData(key) {
     } catch {
         return [];
     }
+=======
+        description: 'Membuat strategi konten kreatif yang relevan dengan audiens muda.',
+        requirements: 'Kreatif, komunikatif, dan memiliki portofolio pengelolaan media sosial.'
+    }
+];
+
+// ==========================================
+// 2. DATABASE
+// ==========================================
+
+function getData(key) {
+    return JSON.parse(localStorage.getItem(key)) || [];
+>>>>>>> 9592c40e5ed4fae2d1f10da110aa4d3aa3a134a0
 }
 
 function saveData(key, data) {
     localStorage.setItem(key, JSON.stringify(data));
 }
 
+<<<<<<< HEAD
 function getCurrentUser() {
     try {
         return JSON.parse(localStorage.getItem(DB_KEYS.CURRENT_USER));
@@ -267,12 +305,16 @@ function getCurrentUser() {
     }
 }
 
+=======
+>>>>>>> 9592c40e5ed4fae2d1f10da110aa4d3aa3a134a0
 function initDatabase() {
     if (!localStorage.getItem(DB_KEYS.USERS)) {
         saveData(DB_KEYS.USERS, INITIAL_USERS);
     }
+
     if (!localStorage.getItem(DB_KEYS.JOBS)) {
         saveData(DB_KEYS.JOBS, INITIAL_JOBS);
+<<<<<<< HEAD
     } else {
         // Migrasi ringan jika data lama belum memiliki field category
         const existingJobs = getData(DB_KEYS.JOBS);
@@ -285,8 +327,12 @@ function initDatabase() {
             return job;
         });
         if (updated) saveData(DB_KEYS.JOBS, normalizedJobs);
+=======
+>>>>>>> 9592c40e5ed4fae2d1f10da110aa4d3aa3a134a0
     }
+
     if (!localStorage.getItem(DB_KEYS.APPLICATIONS)) {
+<<<<<<< HEAD
         saveData(DB_KEYS.APPLICATIONS, INITIAL_APPLICATIONS);
     }
 }
@@ -311,6 +357,20 @@ function resetDemoDatabase() {
 
 // ==========================================
 // 4. HELPER UTILITIES
+=======
+        saveData(DB_KEYS.APPLICATIONS, []);
+    }
+}
+
+function getCurrentUser() {
+    return JSON.parse(
+        localStorage.getItem(DB_KEYS.CURRENT_USER)
+    );
+}
+
+// ==========================================
+// 3. HELPER
+>>>>>>> 9592c40e5ed4fae2d1f10da110aa4d3aa3a134a0
 // ==========================================
 
 function escapeHTML(value) {
@@ -323,6 +383,7 @@ function escapeHTML(value) {
     })[char]);
 }
 
+<<<<<<< HEAD
 function sanitizeUrl(url) {
     const trimmed = String(url ?? '').trim();
     if (!trimmed) return '#';
@@ -340,6 +401,10 @@ function formatDateToday() {
         month: 'short',
         year: 'numeric'
     });
+=======
+function createID() {
+    return 'u' + Date.now() + Math.random().toString(16).slice(2, 7);
+>>>>>>> 9592c40e5ed4fae2d1f10da110aa4d3aa3a134a0
 }
 
 function refreshIcons() {
@@ -348,6 +413,7 @@ function refreshIcons() {
     }
 }
 
+<<<<<<< HEAD
 function showToast(message, type = 'success') {
     const container = document.getElementById('toast-container');
     if (!container) return;
@@ -526,6 +592,24 @@ const registerMessage = document.getElementById('register-message');
 const registerRole = document.getElementById('register-role');
 const companyNameField = document.getElementById('company-name-field');
 const registerCompany = document.getElementById('register-company');
+=======
+// ==========================================
+// 4. MODAL LOGIN DAN REGISTRASI
+// ==========================================
+
+const authModal = document.getElementById('auth-modal');
+const btnOpenLogin = document.getElementById('btn-open-login');
+const btnCloseAuth = document.getElementById('btn-close-auth');
+
+const tabLogin = document.getElementById('tab-login');
+const tabRegister = document.getElementById('tab-register');
+
+const formLogin = document.getElementById('form-login');
+const formRegister = document.getElementById('form-register');
+
+const loginMessage = document.getElementById('login-message');
+const registerMessage = document.getElementById('register-message');
+>>>>>>> 9592c40e5ed4fae2d1f10da110aa4d3aa3a134a0
 
 function openAuthModal() {
     authModal.classList.remove('hidden');
@@ -539,14 +623,25 @@ function closeAuthModal() {
 function showLoginForm() {
     formLogin.classList.remove('hidden');
     formRegister.classList.add('hidden');
+<<<<<<< HEAD
     tabLogin.className = 'py-2 rounded-lg bg-[#0D3880] text-white font-bold text-sm cursor-pointer';
     tabRegister.className = 'py-2 rounded-lg bg-slate-100 text-slate-600 font-bold text-sm cursor-pointer';
+=======
+
+    tabLogin.className =
+        'py-2 rounded-lg bg-[#0D3880] text-white font-bold text-sm';
+
+    tabRegister.className =
+        'py-2 rounded-lg bg-slate-100 text-slate-600 font-bold text-sm';
+
+>>>>>>> 9592c40e5ed4fae2d1f10da110aa4d3aa3a134a0
     loginMessage.textContent = '';
 }
 
 function showRegisterForm() {
     formLogin.classList.add('hidden');
     formRegister.classList.remove('hidden');
+<<<<<<< HEAD
     tabRegister.className = 'py-2 rounded-lg bg-[#0D3880] text-white font-bold text-sm cursor-pointer';
     tabLogin.className = 'py-2 rounded-lg bg-slate-100 text-slate-600 font-bold text-sm cursor-pointer';
     registerMessage.textContent = '';
@@ -584,6 +679,39 @@ authModal.addEventListener('click', event => {
 });
 
 registerRole.addEventListener('change', () => {
+=======
+
+    tabRegister.className =
+        'py-2 rounded-lg bg-[#0D3880] text-white font-bold text-sm';
+
+    tabLogin.className =
+        'py-2 rounded-lg bg-slate-100 text-slate-600 font-bold text-sm';
+
+    registerMessage.textContent = '';
+}
+
+btnOpenLogin.addEventListener('click', openAuthModal);
+btnCloseAuth.addEventListener('click', closeAuthModal);
+
+tabLogin.addEventListener('click', showLoginForm);
+tabRegister.addEventListener('click', showRegisterForm);
+
+authModal.addEventListener('click', function(event) {
+    if (event.target === authModal) {
+        closeAuthModal();
+    }
+});
+
+// ==========================================
+// 5. PILIHAN ROLE REGISTRASI
+// ==========================================
+
+const registerRole = document.getElementById('register-role');
+const companyNameField = document.getElementById('company-name-field');
+const registerCompany = document.getElementById('register-company');
+
+registerRole.addEventListener('change', function() {
+>>>>>>> 9592c40e5ed4fae2d1f10da110aa4d3aa3a134a0
     if (registerRole.value === 'company') {
         companyNameField.classList.remove('hidden');
         registerCompany.required = true;
@@ -594,6 +722,7 @@ registerRole.addEventListener('change', () => {
     }
 });
 
+<<<<<<< HEAD
 formLogin.addEventListener('submit', event => {
     event.preventDefault();
     const email = document.getElementById('login-email').value.trim().toLowerCase();
@@ -637,10 +766,90 @@ formRegister.addEventListener('submit', event => {
     }
     if (role === 'company' && !companyName) {
         registerMessage.textContent = 'Nama perusahaan wajib diisi.';
+=======
+// ==========================================
+// 6. LOGIN
+// ==========================================
+
+formLogin.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById('login-email')
+        .value.trim().toLowerCase();
+
+    const password = document.getElementById('login-password').value;
+
+    const users = getData(DB_KEYS.USERS);
+
+    const user = users.find(account =>
+        account.email.toLowerCase() === email &&
+        account.password === password
+    );
+
+    if (!user) {
+        loginMessage.textContent =
+            'Email atau password yang kamu masukkan salah!';
+        return;
+    }
+
+    // Jangan menyimpan password di sesi pengguna
+    const sessionUser = {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        companyName: user.companyName || ''
+    };
+
+    localStorage.setItem(
+        DB_KEYS.CURRENT_USER,
+        JSON.stringify(sessionUser)
+    );
+
+    closeAuthModal();
+    formLogin.reset();
+
+    renderNavigation();
+
+    alert('Login berhasil! Selamat datang, ' + user.name + '.');
+});
+
+// ==========================================
+// 7. REGISTRASI
+// ==========================================
+
+formRegister.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('register-name')
+        .value.trim();
+
+    const email = document.getElementById('register-email')
+        .value.trim().toLowerCase();
+
+    const password = document.getElementById('register-password').value;
+
+    const role = registerRole.value;
+
+    const companyName = registerCompany.value.trim();
+
+    const users = getData(DB_KEYS.USERS);
+
+    if (users.some(user => user.email.toLowerCase() === email)) {
+        registerMessage.textContent =
+            'Email sudah terdaftar. Gunakan email lain.';
+        return;
+    }
+
+    if (role === 'company' && !companyName) {
+        registerMessage.textContent =
+            'Nama perusahaan wajib diisi.';
+>>>>>>> 9592c40e5ed4fae2d1f10da110aa4d3aa3a134a0
         return;
     }
 
     const newUser = {
+<<<<<<< HEAD
         id: createID('u'),
         name,
         email,
@@ -1077,10 +1286,205 @@ function renderApplicantApplications() {
     `;
 
     document.getElementById('btn-back-to-jobs').addEventListener('click', () => switchView('jobs'));
+=======
+        id: createID(),
+        name: name,
+        email: email,
+        password: password,
+        role: role,
+        ...(role === 'company' ? { companyName: companyName } : {})
+    };
+
+    users.push(newUser);
+
+    saveData(DB_KEYS.USERS, users);
+
+    // Otomatis login setelah registrasi
+    const sessionUser = {
+        id: newUser.id,
+        name: newUser.name,
+        email: newUser.email,
+        role: newUser.role,
+        companyName: newUser.companyName || ''
+    };
+
+    localStorage.setItem(
+        DB_KEYS.CURRENT_USER,
+        JSON.stringify(sessionUser)
+    );
+
+    formRegister.reset();
+
+    companyNameField.classList.add('hidden');
+    registerCompany.required = false;
+
+    closeAuthModal();
+    renderNavigation();
+
+    alert('Registrasi berhasil! Selamat datang di LokerHub.');
+});
+
+// ==========================================
+// 8. LOGOUT
+// ==========================================
+
+function logout() {
+    localStorage.removeItem(DB_KEYS.CURRENT_USER);
+
+    renderNavigation();
+
+    alert('Kamu berhasil logout. Sampai jumpa!');
+}
+
+// ==========================================
+// 9. NAVIGASI BERDASARKAN ROLE
+// ==========================================
+
+function renderNavigation() {
+    const navLinks = document.getElementById('nav-links');
+    const authSection = document.getElementById('auth-section');
+
+    const user = getCurrentUser();
+
+    let menu = `
+        <a href="#hero-banner"
+           class="text-[#0D3880] border-b-2 border-[#0D3880] py-5">
+           Cari Lowongan
+        </a>
+    `;
+
+    if (user) {
+        if (user.role === 'applicant') {
+            menu += `
+                <a href="#main-container" class="hover:text-[#0D3880] py-5">
+                    Lamaran Saya
+                </a>
+            `;
+        } else if (user.role === 'company') {
+            menu += `
+                <a href="#main-container" class="hover:text-[#0D3880] py-5">
+                    Dashboard Perusahaan
+                </a>
+            `;
+        } else if (user.role === 'admin') {
+            menu += `
+                <a href="#main-container" class="hover:text-[#0D3880] py-5">
+                    Dashboard Admin
+                </a>
+            `;
+        }
+    }
+
+    navLinks.innerHTML = menu;
+
+    if (!user) {
+        authSection.innerHTML = `
+            <button id="btn-open-login"
+                class="flex items-center space-x-2 text-sm font-bold text-[#0D3880] border border-[#0D3880] px-4 py-2 rounded-lg hover:bg-blue-50 transition">
+                <i data-lucide="user" class="w-4 h-4"></i>
+                <span>Masuk / Daftar</span>
+            </button>
+        `;
+
+        document.getElementById('btn-open-login')
+            .addEventListener('click', openAuthModal);
+
+    } else {
+        const roleNames = {
+            admin: 'Administrator',
+            company: 'Perusahaan',
+            applicant: 'Pencari Kerja'
+        };
+
+        authSection.innerHTML = `
+            <div class="hidden sm:block text-right">
+                <p class="text-sm font-bold text-[#0D3880]">
+                    ${escapeHTML(user.name)}
+                </p>
+                <p class="text-xs text-slate-500">
+                    ${roleNames[user.role] || 'Pengguna'}
+                </p>
+            </div>
+
+            <button id="btn-logout"
+                class="bg-red-50 text-red-600 border border-red-200 px-4 py-2 rounded-lg text-sm font-bold hover:bg-red-100 transition">
+                Keluar
+            </button>
+        `;
+
+        document.getElementById('btn-logout')
+            .addEventListener('click', logout);
+    }
+
     refreshIcons();
 }
 
 // ==========================================
+// 10. MENAMPILKAN KARTU LOWONGAN
+// ==========================================
+
+function renderJobs() {
+    const jobsData = getData(DB_KEYS.JOBS);
+
+    const jobCountEl = document.getElementById('job-count');
+    const jobListEl = document.getElementById('job-list');
+
+    if (jobCountEl) {
+        jobCountEl.textContent = jobsData.length;
+    }
+
+    if (!jobListEl) return;
+
+    if (jobsData.length === 0) {
+        jobListEl.innerHTML = `
+            <div class="bg-white p-5 rounded-xl border border-slate-200">
+                <p class="text-slate-500 text-sm">
+                    Belum ada lowongan pekerjaan tersedia.
+                </p>
+            </div>
+        `;
+        return;
+    }
+
+    jobListEl.innerHTML = jobsData.map(job => `
+        <div class="bg-white p-5 rounded-xl border border-slate-200 hover:border-[#0D3880] shadow-sm transition cursor-pointer">
+
+            <span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0D3880] mb-2">
+                ${escapeHTML(job.type)}
+            </span>
+
+            <h3 class="text-base font-bold text-slate-900">
+                ${escapeHTML(job.title)}
+            </h3>
+
+            <p class="text-sm text-slate-600 mt-0.5">
+                ${escapeHTML(job.companyName)}
+            </p>
+
+            <div class="mt-3 space-y-1 text-xs text-slate-500">
+                <p class="flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                    ${escapeHTML(job.location)}
+                </p>
+
+                <p class="flex items-center gap-1.5 font-semibold text-slate-700">
+                    <i data-lucide="banknote" class="w-3.5 h-3.5 text-emerald-600"></i>
+                    ${escapeHTML(job.salary)}
+                </p>
+            </div>
+
+            <p class="text-[11px] text-slate-400 mt-3 pt-2.5 border-t border-slate-100">
+                Diposting ${escapeHTML(job.postedAt)}
+            </p>
+        </div>
+    `).join('');
+
+>>>>>>> 9592c40e5ed4fae2d1f10da110aa4d3aa3a134a0
+    refreshIcons();
+}
+
+// ==========================================
+<<<<<<< HEAD
 // 9. DASHBOARD PERUSAHAAN
 // ==========================================
 
@@ -1577,3 +1981,12 @@ initDatabase();
 renderNavigation();
 renderJobs();
 refreshIcons();
+=======
+// 11. JALANKAN APLIKASI
+// ==========================================
+
+initDatabase();
+renderNavigation();
+renderJobs();
+refreshIcons();
+>>>>>>> 9592c40e5ed4fae2d1f10da110aa4d3aa3a134a0
