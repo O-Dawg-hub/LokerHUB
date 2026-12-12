@@ -16,22 +16,22 @@ const DB_KEYS = {
 const INITIAL_USERS = [
     {
         id: 'u1',
-        name: 'Super Admin',
+        name: 'Admin',
         email: 'admin@lokerhub.id',
         password: '123',
         role: 'admin'
     },
     {
         id: 'u2',
-        name: 'HRD TechNusantara',
-        email: 'hr@technusantara.co.id',
+        name: 'HRD Rusdi',
+        email: 'hr.rusdi@jayabadi.co.id',
         password: '123',
         role: 'company',
-        companyName: 'PT Tech Nusantara Digital'
+        companyName: 'PT Orsted Jaya Abadi'
     },
     {
         id: 'u3',
-        name: 'Rizky Pratama',
+        name: 'Muhammad Andika Prayoga',
         email: 'dika@gmail.com',
         password: '123',
         role: 'applicant'
@@ -54,15 +54,15 @@ const INITIAL_USERS = [
     },
     {
         id: 'u6',
-        name: 'Siti Aisyah',
-        email: 'aisyah.dev@gmail.com',
+        name: 'Muhammad Fauzi Adrian',
+        email: 'fauzi.skibidi@gmail.com',
         password: '123',
         role: 'applicant'
     },
     {
         id: 'u7',
-        name: 'Budi Santoso',
-        email: 'budi.santoso@gmail.com',
+        name: 'Irham Zidni Maarif',
+        email: 'irham.sudah.immo@gmail.com',
         password: '123',
         role: 'applicant'
     }
@@ -72,7 +72,7 @@ const INITIAL_JOBS = [
     {
         id: 'j1',
         companyId: 'u2',
-        companyName: 'PT Tech Nusantara Digital',
+        companyName: 'PT Orsted Jaya Abadi',
         title: 'Frontend Web Developer',
         location: 'Jakarta Selatan (Hybrid)',
         type: 'Full-time',
@@ -90,7 +90,7 @@ const INITIAL_JOBS = [
     {
         id: 'j2',
         companyId: 'u2',
-        companyName: 'PT Tech Nusantara Digital',
+        companyName: 'PT Orsted Jaya Abadi',
         title: 'UI/UX Designer',
         location: 'Remote (Indonesia)',
         type: 'Remote',
@@ -144,7 +144,7 @@ const INITIAL_JOBS = [
     {
         id: 'j5',
         companyId: 'u2',
-        companyName: 'PT Tech Nusantara Digital',
+        companyName: 'PT Orsted Jaya Abadi',
         title: 'Backend Engineer Intern',
         location: 'Yogyakarta / Remote',
         type: 'Magang',
@@ -184,9 +184,9 @@ const INITIAL_APPLICATIONS = [
         id: 'app1',
         jobId: 'j1',
         applicantId: 'u3',
-        applicantName: 'Rizky Pratama',
+        applicantName: 'Muhammad Andika Prayoga',
         applicantEmail: 'dika@gmail.com',
-        cvLink: 'https://linkedin.com/in/rizky-pratama-dev',
+        cvLink: 'https://linkedin.com/in/andika-prayoga-dev',
         note: 'Saya memiliki pengalaman 1.5 tahun membangun aplikasi web dengan Tailwind CSS dan JavaScript modern.',
         status: 'Diproses',
         appliedAt: '11 Des 2026'
@@ -195,9 +195,9 @@ const INITIAL_APPLICATIONS = [
         id: 'app2',
         jobId: 'j3',
         applicantId: 'u3',
-        applicantName: 'Rizky Pratama',
+        applicantName: 'Muhammad Andika Prayoga',
         applicantEmail: 'dika@gmail.com',
-        cvLink: 'https://drive.google.com/file/d/cv-rizky',
+        cvLink: 'https://drive.google.com/file/d/cv-dika',
         note: 'Pernah mengelola akun komunitas kampus dengan pertumbuhan 12rb followers.',
         status: 'Menunggu',
         appliedAt: '12 Des 2026'
@@ -206,9 +206,9 @@ const INITIAL_APPLICATIONS = [
         id: 'app3',
         jobId: 'j1',
         applicantId: 'u6',
-        applicantName: 'Siti Aisyah',
-        applicantEmail: 'aisyah.dev@gmail.com',
-        cvLink: 'https://github.com/sitiaisyah-dev',
+        applicantName: 'Muhammad Fauzi Adrian',
+        applicantEmail: 'fauzi.skibidi@gmail.com',
+        cvLink: 'https://github.com/fauzi.skibidi-dev',
         note: 'Terbiasa membangun UI responsif dan integrasi REST API. Siap bergabung segera.',
         status: 'Diterima',
         appliedAt: '10 Des 2026'
@@ -217,9 +217,9 @@ const INITIAL_APPLICATIONS = [
         id: 'app4',
         jobId: 'j2',
         applicantId: 'u7',
-        applicantName: 'Budi Santoso',
-        applicantEmail: 'budi.santoso@gmail.com',
-        cvLink: 'https://dribbble.com/budisantoso',
+        applicantName: 'Irham Zidni Maarif',
+        applicantEmail: 'irham.sudah.immo@gmail.com',
+        cvLink: 'https://dribbble.com/irhamimmo',
         note: 'Melampirkan portofolio design system dan studi kasus redesign aplikasi e-commerce.',
         status: 'Menunggu',
         appliedAt: '12 Des 2026'
