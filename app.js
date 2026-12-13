@@ -1200,6 +1200,16 @@ if (verificationStatus !== 'verified') {
 
 formJob.addEventListener('submit', event => {
     event.preventDefault();
+    const currentUser = getCurrentUser();
+
+if (getCompanyVerificationStatus(currentUser) !== 'verified') {
+    showToast(
+        'Akun perusahaan belum terverifikasi. Lowongan tidak dapat disimpan.',
+        'error'
+    );
+    return;
+}
+    
     const user = getCurrentUser();
     if (!user || user.role !== 'company') return;
 
