@@ -267,6 +267,48 @@ function getCurrentUser() {
     }
 }
 
+// ==========================================
+// SISTEM VERIFIKASI PERUSAHAAN
+// ==========================================
+
+function getCompanyVerificationStatus(user) {
+    if (!user || user.role !== 'company') {
+        return 'verified';
+    }
+
+    const savedUser = getData(DB_KEYS.USERS)
+        .find(item => item.id === user.id);
+
+    return savedUser?.verificationStatus || 'verified';
+}
+
+function getCompanyVerificationBadge(status) {
+    const badges = {
+        pending: `
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full
+            text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                Menunggu Verifikasi
+            </span>
+        `,
+
+        verified: `
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full
+            text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Verified
+            </span>
+        `,
+
+        rejected: `
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full
+            text-xs font-bold bg-red-50 text-red-700 border border-red-200">
+                Ditolak
+            </span>
+        `
+    };
+
+    return badges[status] || badges.pending;
+}
+
 function initDatabase() {
     if (!localStorage.getItem(DB_KEYS.USERS)) {
         saveData(DB_KEYS.USERS, INITIAL_USERS);
@@ -624,6 +666,7 @@ document.querySelectorAll('.btn-demo-login').forEach(btn => {
 
 formRegister.addEventListener('submit', event => {
     event.preventDefault();
+
     const name = document.getElementById('register-name').value.trim();
     const email = document.getElementById('register-email').value.trim().toLowerCase();
     const password = document.getElementById('register-password').value;
@@ -631,10 +674,12 @@ formRegister.addEventListener('submit', event => {
     const companyName = registerCompany.value.trim();
 
     const users = getData(DB_KEYS.USERS);
+
     if (users.some(u => u.email.toLowerCase() === email)) {
         registerMessage.textContent = 'Email sudah terdaftar. Gunakan email lain.';
         return;
     }
+
     if (role === 'company' && !companyName) {
         registerMessage.textContent = 'Nama perusahaan wajib diisi.';
         return;
@@ -646,7 +691,13 @@ formRegister.addEventListener('submit', event => {
         email,
         password,
         role,
-        ...(role === 'company' ? { companyName } : {})
+
+        ...(role === 'company'
+            ? {
+                companyName,
+                verificationStatus: 'pending'
+            }
+            : {})
     };
 
     users.push(newUser);
@@ -654,6 +705,7 @@ formRegister.addEventListener('submit', event => {
 
     companyNameField.classList.add('hidden');
     registerCompany.required = false;
+
     completeUserSession(newUser);
 });
 
