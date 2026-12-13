@@ -27,7 +27,8 @@ const INITIAL_USERS = [
         email: 'hr.rusdi@jayabadi.co.id',
         password: '123',
         role: 'company',
-        companyName: 'PT Orsted Jaya Abadi'
+        companyName: 'PT Orsted Jaya Abadi',
+        verificationStatus: 'verified'
     },
     {
         id: 'u3',
@@ -42,7 +43,8 @@ const INITIAL_USERS = [
         email: 'hr@kreatifmedia.id',
         password: '123',
         role: 'company',
-        companyName: 'PT Kreatif Media Bangsa'
+        companyName: 'PT Kreatif Media Bangsa',
+        verificationStatus: 'verified'
     },
     {
         id: 'u5',
@@ -50,7 +52,8 @@ const INITIAL_USERS = [
         email: 'careers@finpay.co.id',
         password: '123',
         role: 'company',
-        companyName: 'PT FinPay Solusi Indonesia'
+        companyName: 'PT FinPay Solusi Indonesia',
+        verificationStatus: 'verified'
     },
     {
         id: 'u6',
