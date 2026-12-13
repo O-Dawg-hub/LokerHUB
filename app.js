@@ -1679,6 +1679,14 @@ let tabContentHTML = '';
                 <button data-admin-tab="users" class="pb-3 cursor-pointer ${appState.adminActiveTab === 'users' ? 'text-[#0D3880] border-b-2 border-[#0D3880]' : 'text-slate-500'}">
                     Pengguna &amp; Perusahaan (${users.length})
                 </button>
+                <button data-admin-tab="verification"
+                    class="pb-3 cursor-pointer ${
+                        appState.adminActiveTab === 'verification'
+                            ? 'text-[#0D3880] border-b-2 border-[#0D3880]'
+                            : 'text-slate-500'
+                    }">
+                    Verifikasi Perusahaan (${pendingCompanies.length})
+                </button>
                 <button data-admin-tab="jobs" class="pb-3 cursor-pointer ${appState.adminActiveTab === 'jobs' ? 'text-[#0D3880] border-b-2 border-[#0D3880]' : 'text-slate-500'}">
                     Semua Lowongan (${jobs.length})
                 </button>
