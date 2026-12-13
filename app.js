@@ -1706,7 +1706,65 @@ let tabContentHTML = '';
             renderAdminDashboard();
         });
     });
+    // ==========================================
+// AKSI VERIFIKASI PERUSAHAAN
+// ==========================================
 
+// Tombol Setujui
+document.querySelectorAll('.btn-verify-approve').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const companyId = btn.dataset.verifyApprove;
+        const users = getData(DB_KEYS.USERS);
+
+        const company = users.find(u => u.id === companyId);
+
+        if (!company) {
+            showToast('Perusahaan tidak ditemukan.', 'error');
+            return;
+        }
+
+        company.verificationStatus = 'verified';
+        delete company.rejectionReason;
+
+        saveData(DB_KEYS.USERS, users);
+
+        showToast('Perusahaan berhasil diverifikasi!', 'success');
+        renderAdminDashboard();
+    });
+});
+
+// Tombol Tolak
+document.querySelectorAll('.btn-verify-reject').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const companyId = btn.dataset.verifyReject;
+
+        const reason = prompt('Masukkan alasan penolakan perusahaan:');
+
+        if (reason === null) return;
+
+        if (!reason.trim()) {
+            showToast('Alasan penolakan wajib diisi.', 'error');
+            return;
+        }
+
+        const users = getData(DB_KEYS.USERS);
+        const company = users.find(u => u.id === companyId);
+
+        if (!company) {
+            showToast('Perusahaan tidak ditemukan.', 'error');
+            return;
+        }
+
+        company.verificationStatus = 'rejected';
+        company.rejectionReason = reason.trim();
+
+        saveData(DB_KEYS.USERS, users);
+
+        showToast('Perusahaan berhasil ditolak.', 'info');
+        renderAdminDashboard();
+    });
+});
+    
     document.querySelectorAll('.btn-admin-del-user').forEach(btn => {
         btn.addEventListener('click', () => {
             if (!confirm('Hapus pengguna ini beserta lowongan/lamaran terkait?')) return;
