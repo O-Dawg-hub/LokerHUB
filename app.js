@@ -312,13 +312,34 @@ function getCompanyVerificationBadge(status) {
 function initDatabase() {
     if (!localStorage.getItem(DB_KEYS.USERS)) {
         saveData(DB_KEYS.USERS, INITIAL_USERS);
+    } else {
+        // Migrasi akun perusahaan lama menjadi verified
+        const existingUsers = getData(DB_KEYS.USERS);
+        let usersUpdated = false;
+
+        const migratedUsers = existingUsers.map(user => {
+            if (user.role === 'company' && !user.verificationStatus) {
+                usersUpdated = true;
+                return {
+                    ...user,
+                    verificationStatus: 'verified'
+                };
+            }
+            return user;
+        });
+
+        if (usersUpdated) {
+            saveData(DB_KEYS.USERS, migratedUsers);
+        }
     }
+
     if (!localStorage.getItem(DB_KEYS.JOBS)) {
         saveData(DB_KEYS.JOBS, INITIAL_JOBS);
     } else {
         // Migrasi ringan jika data lama belum memiliki field category
         const existingJobs = getData(DB_KEYS.JOBS);
         let updated = false;
+
         const normalizedJobs = existingJobs.map(job => {
             if (!job.category) {
                 updated = true;
@@ -326,8 +347,10 @@ function initDatabase() {
             }
             return job;
         });
+
         if (updated) saveData(DB_KEYS.JOBS, normalizedJobs);
     }
+
     if (!localStorage.getItem(DB_KEYS.APPLICATIONS)) {
         saveData(DB_KEYS.APPLICATIONS, INITIAL_APPLICATIONS);
     }
