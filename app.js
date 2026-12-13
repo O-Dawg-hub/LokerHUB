@@ -836,7 +836,9 @@ function renderJobs() {
             applications.some(a => a.jobId === job.id && a.applicantId === currentUser.id);
 
         const company = users.find(u => u.id === job.companyId);
-        const isVerified = company?.verificationStatus === 'verified';
+        const isVerified = company
+            ? getCompanyVerificationStatus(company) === 'verified'
+            : false;
 
         return `
             <div data-job-id="${escapeHTML(job.id)}"
