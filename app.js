@@ -362,7 +362,7 @@ function showToast(message, type = 'success') {
     toast.className = `${styles[type] || styles.info} px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center justify-between gap-3 pointer-events-auto transition-all duration-300`;
     toast.innerHTML = `
         <span>${escapeHTML(message)}</span>
-        <button class="text-white/80 hover:text-white font-bold text-lg leading-none cursor-pointer">&times;</button>
+        <button aria-label="Tutup notifikasi" class="text-white/80 hover:text-white font-bold text-lg leading-none cursor-pointer">&times;</button>
     `;
 
     toast.querySelector('button').addEventListener('click', () => toast.remove());
@@ -1561,6 +1561,12 @@ function renderAdminDashboard() {
 // ==========================================
 // 11. INISIALISASI APLIKASI
 // ==========================================
+
+// Tutup semua modal dengan tombol Esc
+document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    [authModal, mobileJobModal, applyModal, jobFormModal].forEach(m => m.classList.add('hidden'));
+});
 
 document.getElementById('brand-logo').addEventListener('click', e => {
     e.preventDefault();

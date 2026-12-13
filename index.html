@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LokerHub - Pusatnya "19 Juta" Lapangan Pekerjaan</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://unpkg.com/lucide@0.462.0/dist/umd/lucide.min.js"></script>
 </head>
 <body class="bg-[#F4F5F7] text-slate-800 flex flex-col min-h-screen font-sans">
 
@@ -161,7 +161,7 @@
                     <h2 class="text-xl font-bold">Selamat Datang!</h2>
                     <p class="text-sm text-blue-200">Mulai perjalanan karirmu bersama LokerHub.</p>
                 </div>
-                <button id="btn-close-auth" class="text-white hover:text-pink-300 text-2xl cursor-pointer">&times;</button>
+                <button id="btn-close-auth" type="button" aria-label="Tutup" class="text-white hover:text-pink-300 text-2xl cursor-pointer">&times;</button>
             </div>
 
             <div class="p-6">
@@ -174,11 +174,11 @@
                 <!-- Form Login -->
                 <form id="form-login" class="space-y-4">
                     <div>
-                        <label class="block text-sm font-semibold mb-1">Email</label>
+                        <label for="login-email" class="block text-sm font-semibold mb-1">Email</label>
                         <input type="email" id="login-email" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="nama@email.com">
                     </div>
                     <div>
-                        <label class="block text-sm font-semibold mb-1">Password</label>
+                        <label for="login-password" class="block text-sm font-semibold mb-1">Password</label>
                         <input type="password" id="login-password" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Masukkan password">
                     </div>
                     <p id="login-message" class="text-sm text-red-600"></p>
@@ -209,26 +209,26 @@
                 <!-- Form Registrasi -->
                 <form id="form-register" class="hidden space-y-4">
                     <div>
-                        <label class="block text-sm font-semibold mb-1">Nama Lengkap</label>
+                        <label for="register-name" class="block text-sm font-semibold mb-1">Nama Lengkap</label>
                         <input type="text" id="register-name" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Masukkan nama lengkap">
                     </div>
                     <div>
-                        <label class="block text-sm font-semibold mb-1">Email</label>
+                        <label for="register-email" class="block text-sm font-semibold mb-1">Email</label>
                         <input type="email" id="register-email" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="nama@email.com">
                     </div>
                     <div>
-                        <label class="block text-sm font-semibold mb-1">Password</label>
+                        <label for="register-password" class="block text-sm font-semibold mb-1">Password</label>
                         <input type="password" id="register-password" required minlength="3" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Minimal 3 karakter">
                     </div>
                     <div>
-                        <label class="block text-sm font-semibold mb-1">Daftar Sebagai</label>
+                        <label for="register-role" class="block text-sm font-semibold mb-1">Daftar Sebagai</label>
                         <select id="register-role" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]">
                             <option value="applicant">Pencari Kerja</option>
                             <option value="company">Perusahaan / HR</option>
                         </select>
                     </div>
                     <div id="company-name-field" class="hidden">
-                        <label class="block text-sm font-semibold mb-1">Nama Perusahaan</label>
+                        <label for="register-company" class="block text-sm font-semibold mb-1">Nama Perusahaan</label>
                         <input type="text" id="register-company" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Contoh: PT Maju Bersama">
                     </div>
                     <p id="register-message" class="text-sm text-red-600"></p>
@@ -251,7 +251,7 @@
         <div class="bg-white w-full sm:max-w-xl max-h-[90vh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
             <div class="px-5 py-3.5 border-b border-slate-200 flex justify-between items-center bg-slate-50">
                 <span class="text-sm font-bold text-[#0D3880]">Detail Lowongan</span>
-                <button id="btn-close-mobile-job" class="text-slate-500 hover:text-slate-800 text-2xl leading-none cursor-pointer">&times;</button>
+                <button id="btn-close-mobile-job" type="button" aria-label="Tutup" class="text-slate-500 hover:text-slate-800 text-2xl leading-none cursor-pointer">&times;</button>
             </div>
             <div id="mobile-job-detail-body" class="p-5 overflow-y-auto"></div>
         </div>
@@ -267,7 +267,7 @@
                     <h2 class="text-lg font-bold">Lamar Pekerjaan</h2>
                     <p id="apply-job-subtitle" class="text-xs text-blue-200 mt-0.5"></p>
                 </div>
-                <button id="btn-close-apply" class="text-white hover:text-pink-300 text-2xl cursor-pointer">&times;</button>
+                <button id="btn-close-apply" type="button" aria-label="Tutup" class="text-white hover:text-pink-300 text-2xl cursor-pointer">&times;</button>
             </div>
             <form id="form-apply" class="p-6 space-y-4">
                 <input type="hidden" id="apply-job-id">
@@ -276,11 +276,11 @@
                     <p id="apply-applicant-info" class="font-bold text-slate-800"></p>
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold mb-1">Link CV / Portofolio <span class="text-red-500">*</span></label>
-                    <input type="url" id="apply-cv-link" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="https://drive.google.com/... atau linkedin.com/in/...">
+                    <label for="apply-cv-link" class="block text-sm font-semibold mb-1">Link CV / Portofolio <span class="text-red-500">*</span></label>
+                    <input type="text" inputmode="url" id="apply-cv-link" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="https://drive.google.com/... atau linkedin.com/in/...">
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold mb-1">Catatan Singkat / Cover Letter <span class="text-red-500">*</span></label>
+                    <label for="apply-note" class="block text-sm font-semibold mb-1">Catatan Singkat / Cover Letter <span class="text-red-500">*</span></label>
                     <textarea id="apply-note" rows="4" required class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Ceritakan secara singkat keahlian dan mengapa kamu cocok untuk posisi ini..."></textarea>
                 </div>
                 <button type="submit" class="w-full bg-[#E60278] hover:bg-[#c40266] text-white font-bold py-3 rounded-lg transition cursor-pointer">
@@ -297,23 +297,23 @@
         <div class="bg-white w-full max-w-xl rounded-2xl shadow-xl overflow-hidden my-auto">
             <div class="bg-[#0D3880] text-white p-5 flex justify-between items-center">
                 <h2 id="job-form-title" class="text-lg font-bold">Posting Lowongan Baru</h2>
-                <button id="btn-close-job-form" class="text-white hover:text-pink-300 text-2xl cursor-pointer">&times;</button>
+                <button id="btn-close-job-form" type="button" aria-label="Tutup" class="text-white hover:text-pink-300 text-2xl cursor-pointer">&times;</button>
             </div>
             <form id="form-job" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
                 <input type="hidden" id="job-edit-id">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-semibold mb-1">Judul Posisi <span class="text-red-500">*</span></label>
+                        <label for="job-input-title" class="block text-sm font-semibold mb-1">Judul Posisi <span class="text-red-500">*</span></label>
                         <input type="text" id="job-input-title" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Contoh: Backend Developer">
                     </div>
                     <div>
-                        <label class="block text-sm font-semibold mb-1">Lokasi <span class="text-red-500">*</span></label>
+                        <label for="job-input-location" class="block text-sm font-semibold mb-1">Lokasi <span class="text-red-500">*</span></label>
                         <input type="text" id="job-input-location" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Contoh: Jakarta / Remote">
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                        <label class="block text-sm font-semibold mb-1">Tipe Pekerjaan</label>
+                        <label for="job-input-type" class="block text-sm font-semibold mb-1">Tipe Pekerjaan</label>
                         <select id="job-input-type" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0D3880]">
                             <option value="Full-time">Full-time</option>
                             <option value="Remote">Remote</option>
@@ -321,7 +321,7 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-sm font-semibold mb-1">Kategori Bidang</label>
+                        <label for="job-input-category" class="block text-sm font-semibold mb-1">Kategori Bidang</label>
                         <select id="job-input-category" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0D3880]">
                             <option value="IT & Software">IT &amp; Software</option>
                             <option value="Desain & Kreatif">Desain &amp; Kreatif</option>
@@ -331,20 +331,20 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-sm font-semibold mb-1">Rentang Gaji <span class="text-red-500">*</span></label>
+                        <label for="job-input-salary" class="block text-sm font-semibold mb-1">Rentang Gaji <span class="text-red-500">*</span></label>
                         <input type="text" id="job-input-salary" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Rp 7jt - Rp 10jt">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold mb-1">Keunggulan / Highlights (1 poin per baris)</label>
+                    <label for="job-input-highlights" class="block text-sm font-semibold mb-1">Keunggulan / Highlights (1 poin per baris)</label>
                     <textarea id="job-input-highlights" rows="3" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Tunjangan kesehatan&#10;Jam kerja fleksibel&#10;Bonus kinerja tahunan"></textarea>
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold mb-1">Deskripsi Pekerjaan <span class="text-red-500">*</span></label>
+                    <label for="job-input-description" class="block text-sm font-semibold mb-1">Deskripsi Pekerjaan <span class="text-red-500">*</span></label>
                     <textarea id="job-input-description" rows="3" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Jelaskan tanggung jawab utama posisi ini..."></textarea>
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold mb-1">Persyaratan Kualifikasi <span class="text-red-500">*</span></label>
+                    <label for="job-input-requirements" class="block text-sm font-semibold mb-1">Persyaratan Kualifikasi <span class="text-red-500">*</span></label>
                     <textarea id="job-input-requirements" rows="3" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0D3880]" placeholder="Pendidikan, pengalaman, atau skill yang dibutuhkan..."></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
