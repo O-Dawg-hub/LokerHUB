@@ -828,11 +828,15 @@ function renderJobs() {
 
     const currentUser = getCurrentUser();
     const applications = getData(DB_KEYS.APPLICATIONS);
-
+    const users = getData(DB_KEYS.USERS);
+    
     jobListEl.innerHTML = filteredJobs.map(job => {
         const isSelected = job.id === appState.selectedJobId;
         const alreadyApplied = currentUser?.role === 'applicant' &&
             applications.some(a => a.jobId === job.id && a.applicantId === currentUser.id);
+
+        const company = users.find(u => u.id === job.companyId);
+        const isVerified = company?.verificationStatus === 'verified';
 
         return `
             <div data-job-id="${escapeHTML(job.id)}"
@@ -850,8 +854,16 @@ function renderJobs() {
                 </div>
 
                 <h3 class="text-base font-bold text-slate-900">${escapeHTML(job.title)}</h3>
-                <p class="text-sm text-slate-600 mt-0.5">${escapeHTML(job.companyName)}</p>
-
+                <div class="flex items-center gap-1.5 mt-0.5">
+                    <p class="text-sm text-slate-600">${escapeHTML(job.companyName)}</p>
+                        ${isVerified ? `
+                            <span class="inline-flex items-center gap-0.5 text-blue-600"
+                            title="Perusahaan Terverifikasi">
+                        <i data-lucide="badge-check" class="w-4 h-4"></i>
+                    </span>
+                    ` : ''}
+                </div>
+                
                 <div class="mt-3 space-y-1 text-xs text-slate-500">
                     <p class="flex items-center gap-1.5">
                         <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
