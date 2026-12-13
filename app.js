@@ -1461,14 +1461,91 @@ function renderAdminDashboard() {
     const apps = getData(DB_KEYS.APPLICATIONS);
 
     const totalApplicants = users.filter(u => u.role === 'applicant').length;
-    const totalCompanies = users.filter(u => u.role === 'company').length;
+const totalCompanies = users.filter(u => u.role === 'company').length;
 
-    let tabContentHTML = '';
+const pendingCompanies = users.filter(
+    u => u.role === 'company' && u.verificationStatus === 'pending'
+);
 
-    if (appState.adminActiveTab === 'users') {
-        tabContentHTML = `
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm">
+const verifiedCompanies = users.filter(
+    u => u.role === 'company' && u.verificationStatus === 'verified'
+);
+
+const rejectedCompanies = users.filter(
+    u => u.role === 'company' && u.verificationStatus === 'rejected'
+);
+
+let tabContentHTML = '';
+
+    if (appState.adminActiveTab === 'verification') {
+    tabContentHTML = `
+        <div class="space-y-6">
+
+            <div>
+                <h3 class="font-bold text-lg text-slate-800">
+                    Perusahaan Menunggu Verifikasi
+                </h3>
+                <p class="text-sm text-slate-500 mb-4">
+                    Periksa perusahaan sebelum memberikan persetujuan.
+                </p>
+
+                ${pendingCompanies.length === 0
+                    ? '<p class="text-sm text-slate-400 py-4">Belum ada perusahaan yang menunggu verifikasi.</p>'
+                    : pendingCompanies.map(company => `
+                        <div class="border border-amber-200 rounded-xl p-4 mb-3">
+                            <h4 class="font-bold text-slate-900">${escapeHTML(company.companyName || company.name)}</h4>
+                            <p class="text-sm text-slate-600">${escapeHTML(company.name)}</p>
+                            <p class="text-sm text-slate-500">${escapeHTML(company.email)}</p>
+
+                            <div class="flex gap-2 mt-4">
+                                <button
+                                    data-verify-approve="${escapeHTML(company.id)}"
+                                    class="btn-verify-approve bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-bold">
+                                    Setujui
+                                </button>
+
+                                <button
+                                    data-verify-reject="${escapeHTML(company.id)}"
+                                    class="btn-verify-reject bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-bold">
+                                    Tolak
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')
+                }
+            </div>
+
+            <div>
+                <h3 class="font-bold text-lg text-emerald-700">
+                    Perusahaan Terverifikasi (${verifiedCompanies.length})
+                </h3>
+                ${verifiedCompanies.map(company => `
+                    <p class="text-sm text-slate-600 py-2 border-b">
+                        ${escapeHTML(company.companyName || company.name)}
+                    </p>
+                `).join('') || '<p class="text-sm text-slate-400 py-2">Belum ada perusahaan terverifikasi.</p>'}
+            </div>
+
+            <div>
+                <h3 class="font-bold text-lg text-red-700">
+                    Perusahaan Ditolak (${rejectedCompanies.length})
+                </h3>
+                ${rejectedCompanies.map(company => `
+                    <div class="py-2 border-b">
+                        <p class="text-sm font-bold">${escapeHTML(company.companyName || company.name)}</p>
+                        <p class="text-xs text-slate-500">
+                            Alasan: ${escapeHTML(company.rejectionReason || 'Tidak ada keterangan')}
+                        </p>
+                    </div>
+                `).join('') || '<p class="text-sm text-slate-400 py-2">Belum ada perusahaan ditolak.</p>'}
+            </div>
+
+        </div>
+    `;
+} else if (appState.adminActiveTab === 'users') {
+    tabContentHTML = `
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
                     <thead class="bg-slate-50 text-slate-500 text-xs uppercase">
                         <tr>
                             <th class="px-4 py-3">Nama / Perusahaan</th>
