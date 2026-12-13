@@ -1169,6 +1169,16 @@ jobFormModal.addEventListener('click', e => {
 });
 
 function openJobFormModal(jobToEdit = null) {
+    const currentUser = getCurrentUser();
+const verificationStatus = getCompanyVerificationStatus(currentUser);
+
+if (verificationStatus !== 'verified') {
+    showToast(
+        'Perusahaan kamu belum terverifikasi. Tunggu persetujuan admin.',
+        'error'
+    );
+    return;
+}
     formJob.reset();
     if (jobToEdit) {
         document.getElementById('job-form-title').textContent = 'Edit Lowongan';
